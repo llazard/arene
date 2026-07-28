@@ -60,3 +60,31 @@ different par ecole. C'est possible grace au polymorphisme. Le code de `power()`
 l'objet et va chercher la version de la methode que CET objet a redefinie. C'est la liaison
 dynamique : le texte de `power()` ne change jamais, mais les methodes qu'il appelle a
 l'interieur, elles, changent selon qui l'appelle.
+
+## Etape 3
+
+Question : pourquoi FightManager n'a-t-il pas besoin d'etre instancie, alors qu'un Warrior doit
+l'etre ? Une classe que l'on instancie peut-elle malgre tout contenir des methodes static ?
+Enfin, quelle question se poser devant une methode pour decider si elle doit etre static ou
+non ?
+
+Reponse :
+
+Un `Warrior` doit etre instancie parce que chaque guerrier a ses propres valeurs : deux
+`Warrior` differents ont un `hp`, une `strength`, une `rage` propres a chacun, stockees dans
+des champs d'instance. Sans `new`, il n'y a pas d'objet pour porter ces valeurs.
+
+`FightManager` n'a rien de tout ca : `fight1v1` ne lit et n'ecrit aucun champ qui lui
+appartiendrait. Elle se contente de prendre deux combattants en parametres, de comparer leur
+`power()` et de renvoyer un `Ranking`. Comme elle n'a besoin d'aucun etat propre, elle n'a pas
+besoin d'objet pour exister : la methode `static` suffit, on l'appelle directement sur la
+classe.
+
+Oui, une classe normalement instanciee peut tout a fait contenir des methodes static a cote de
+ses methodes d'instance : les deux ne s'excluent pas, ca depend uniquement de ce dont CHAQUE
+methode a besoin.
+
+La question a se poser devant une methode est donc : "ai-je besoin de lire ou modifier des
+attributs d'un objet precis (donc d'utiliser `this`) pour executer cette methode ?". Si oui,
+elle doit rester une methode d'instance. Si non, si elle ne fait que transformer ce qu'on lui
+donne en parametre, elle peut etre `static`.
