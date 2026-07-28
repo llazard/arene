@@ -10,13 +10,14 @@ public abstract class Fighter {
     private final int hp;
     private final int strength;
     private final int speed;
+    private final Element element;
 
-
-    protected Fighter(String name, int hp, int strength, int speed) {
+    protected Fighter(String name, int hp, int strength, int speed, Element element) {
         this.name = name;
         this.hp = hp;
         this.strength = strength;
         this.speed = speed;
+        this.element = element;
     }
 
     public static void validateAttribute(int attributeValue, int minBound, int maxBound, String attributeType) {
@@ -24,20 +25,25 @@ public abstract class Fighter {
             throw new IllegalArgumentException(attributeType +" doit etre compris entre " + minBound + " et " + maxBound);
         }
     }
-    public int getSpeed() {
-        return speed;
-    }
 
-    public int getStrength() {
-        return strength;
+    public String getName() {
+        return name;
     }
 
     public int getHp() {
         return hp;
     }
 
-    public String getName() {
-        return name;
+    public int getStrength() {
+        return strength;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public Element getElement() {
+        return element;
     }
 
     // Formule propre a chaque ecole : pas de valeur par defaut qui aurait du sens ici.
@@ -60,9 +66,8 @@ public abstract class Fighter {
     // Chaque ecole ajoute son propre attribut a cette description en redefinissant cette methode.
     public String getInformation() {
         return name + " : hp=" + hp + ", strength=" + strength + ", speed=" + speed
+                + ", element=" + element
                 + ", specialAbility=" + specialAbility() + ", feat=" + feat()
                 + ", modifier=" + modifier() + ", power=" + power();
     }
-
-    
 }

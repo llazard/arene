@@ -6,9 +6,18 @@ package main;
  */
 public class FightManager {
 
+    private static final int ELEMENT_ADVANTAGE_BONUS = 8;
+
     public static Ranking fight1v1(Fighter first, Fighter second) {
         int firstPower = first.power();
         int secondPower = second.power();
+
+        // L'avantage elementaire ne change pas la puissance des combattants, seulement la comparaison.
+        if (first.getElement().beats(second.getElement())) {
+            firstPower += ELEMENT_ADVANTAGE_BONUS;
+        } else if (second.getElement().beats(first.getElement())) {
+            secondPower += ELEMENT_ADVANTAGE_BONUS;
+        }
 
         if (firstPower >= secondPower) {
             return new Ranking(first, firstPower - secondPower);

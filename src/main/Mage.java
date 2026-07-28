@@ -16,8 +16,8 @@ public class Mage extends Fighter {
 
     private final int mana;
 
-    public Mage(String name, int hp, int strength, int speed, int mana) {
-        super(name, hp, strength, speed);
+    public Mage(String name, int hp, int strength, int speed, int mana, Element element) {
+        super(name, hp, strength, speed, element);
         validateAttribute(hp, HP_MIN, HP_MAX, "hp");
         validateAttribute(strength, STRENGTH_MIN, STRENGTH_MAX, "strength");
         validateAttribute(speed, SPEED_MIN, SPEED_MAX, "speed");

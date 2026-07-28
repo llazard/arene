@@ -88,3 +88,28 @@ La question a se poser devant une methode est donc : "ai-je besoin de lire ou mo
 attributs d'un objet precis (donc d'utiliser `this`) pour executer cette methode ?". Si oui,
 elle doit rester une methode d'instance. Si non, si elle ne fait que transformer ce qu'on lui
 donne en parametre, elle peut etre `static`.
+
+## Etape 4
+
+Question : pourquoi la regle du cycle est-elle definie dans l'enumeration Element plutot que
+dans FightManager ? Qu'est ce que cela change si demain on ajoute un quatrieme element ?
+
+Reponse :
+
+La regle du cycle (qui bat qui) ne concerne que les elements entre eux : elle ne depend d'aucun
+combattant, d'aucune puissance, d'aucun score. C'est une information qui appartient a
+`Element`, pas a `FightManager`. En Java une enumeration est une classe comme une autre, elle
+peut donc porter sa propre logique via `beats()`, au lieu d'etre un simple "sac de constantes"
+que d'autres classes iraient interroger de l'exterieur avec des `if` en cascade.
+
+Cote responsabilites, c'est la meme logique qu'entre `Fighter` et `FightManager` : chaque
+classe ne connait que ce qui la concerne. `FightManager` sait comparer deux puissances et
+appliquer un bonus, mais il n'a pas a savoir COMMENT les elements se departagent entre eux ;
+il se contente d'appeler `first.getElement().beats(second.getElement())`.
+
+Si on ajoute un quatrieme element demain, tout le changement reste confine dans `Element` : on
+ajoute la constante, et on complete le corps de `beats()` avec les nouvelles relations du
+cycle. `FightManager` n'a pas une seule ligne a changer, car il ne connait que la methode
+`beats()`, jamais le detail de ses conditions. Si la regle avait ete ecrite directement dans
+`FightManager` (par exemple avec une suite de `if` sur les valeurs de l'enumeration), il aurait
+fallu aller la modifier egalement, en plus d'`Element`.

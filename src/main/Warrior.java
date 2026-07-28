@@ -16,8 +16,8 @@ public class Warrior extends Fighter {
 
     private final int rage;
 
-    public Warrior(String name, int hp, int strength, int speed, int rage) {
-        super(name, hp, strength, speed);
+    public Warrior(String name, int hp, int strength, int speed, int rage, Element element) {
+        super(name, hp, strength, speed, element);
         validateAttribute(hp, HP_MIN, HP_MAX, "hp");
         validateAttribute(strength, STRENGTH_MIN, STRENGTH_MAX, "strength");
         validateAttribute(speed, SPEED_MIN, SPEED_MAX, "speed");

@@ -1,6 +1,7 @@
 package test;
 
 import main.Archer;
+import main.Element;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -17,9 +18,10 @@ class ArcherTest {
         int strength = 19;
         int speed = 23;
         int precision = 25;
+        Element element = Element.NATURE;
 
         // WHEN je construis l'archer
-        Archer sylve = new Archer(name, hp, strength, speed, precision);
+        Archer sylve = new Archer(name, hp, strength, speed, precision, element);
 
         // THEN l'archer porte bien ces valeurs
         assertEquals(name, sylve.getName());
@@ -27,6 +29,7 @@ class ArcherTest {
         assertEquals(strength, sylve.getStrength());
         assertEquals(speed, sylve.getSpeed());
         assertEquals(precision, sylve.getPrecision());
+        assertEquals(element, sylve.getElement());
 
         // THEN ses formules donnent les valeurs du combattant de reference
         assertEquals(32, sylve.specialAbility());
@@ -42,7 +45,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", hp, 19, 23, 25));
+                () -> new Archer("Sylve", hp, 19, 23, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("hp"));
     }
 
@@ -53,7 +56,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", hp, 19, 23, 25));
+                () -> new Archer("Sylve", hp, 19, 23, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("hp"));
 
     }
@@ -65,7 +68,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new main.Archer("Sylve", 95, strength, 23, 25));
+                () -> new main.Archer("Sylve", 95, strength, 23, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("strength"));
     }
 
@@ -76,7 +79,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, strength, 23, 25));
+                () -> new Archer("Sylve", 95, strength, 23, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("strength"));
     }
 
@@ -87,7 +90,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new main.Archer("Sylve", 95, 19, speed, 25));
+                () -> new main.Archer("Sylve", 95, 19, speed, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("speed"));
     }
 
@@ -98,7 +101,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new main.Archer("Sylve", 95, 19, speed, 25));
+                () -> new main.Archer("Sylve", 95, 19, speed, 25, Element.NATURE));
         assertTrue(error.getMessage().contains("speed"));
     }
 
@@ -109,7 +112,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new main.Archer("Sylve", 95, 19, 23, precision));
+                () -> new main.Archer("Sylve", 95, 19, 23, precision, Element.NATURE));
         assertTrue(error.getMessage().contains("precision"));
     }
 
@@ -120,7 +123,7 @@ class ArcherTest {
 
         // WHEN je construis l'archer / THEN une exception est levee
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> new main.Archer("Sylve", 95, 19, 23, precision));
+                () -> new main.Archer("Sylve", 95, 19, 23, precision, Element.NATURE));
         assertTrue(error.getMessage().contains("precision"));
     }
 }
