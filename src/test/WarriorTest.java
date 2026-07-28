@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class WarriorTest {
 
     @Test
-    void unGuerrierValideSeConstruitAvecLesBonnesValeurs() {
+    void constructsWithValidValues() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
 
         assertEquals("Bjorn", bjorn.getName());
@@ -20,49 +20,49 @@ class WarriorTest {
     }
 
     @Test
-    void hpTropBasRefuse() {
+    void hpTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 95, 22, 10, 15));
     }
 
     @Test
-    void hpTropHautRefuse() {
+    void hpTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 107, 22, 10, 15));
     }
 
     @Test
-    void strengthTropBasseRefuse() {
+    void strengthTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 19, 10, 15));
     }
 
     @Test
-    void strengthTropHauteRefuse() {
+    void strengthTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 25, 10, 15));
     }
 
     @Test
-    void speedTropBasseRefuse() {
+    void speedTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 7, 15));
     }
 
     @Test
-    void speedTropHauteRefuse() {
+    void speedTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 13, 15));
     }
 
     @Test
-    void rageTropBasseRefuse() {
+    void rageTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 10, 11));
     }
 
     @Test
-    void rageTropHauteRefuse() {
+    void rageTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 10, 19));
     }

@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class ArcherTest {
 
     @Test
-    void unArcherValideSeConstruitAvecLesBonnesValeurs() {
+    void constructsWithValidValues() {
         Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
         assertEquals("Sylve", sylve.getName());
@@ -20,49 +20,49 @@ class ArcherTest {
     }
 
     @Test
-    void hpTropBasRefuse() {
+    void hpTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 89, 19, 23, 25));
     }
 
     @Test
-    void hpTropHautRefuse() {
+    void hpTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 101, 19, 23, 25));
     }
 
     @Test
-    void strengthTropBasseRefuse() {
+    void strengthTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 16, 23, 25));
     }
 
     @Test
-    void strengthTropHauteRefuse() {
+    void strengthTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 22, 23, 25));
     }
 
     @Test
-    void speedTropBasseRefuse() {
+    void speedTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 19, 20, 25));
     }
 
     @Test
-    void speedTropHauteRefuse() {
+    void speedTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 19, 26, 25));
     }
 
     @Test
-    void precisionTropBasseRefuse() {
+    void precisionTooLowThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 19, 23, 19));
     }
 
     @Test
-    void precisionTropHauteRefuse() {
+    void precisionTooHighThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Archer("Sylve", 95, 19, 23, 31));
     }
