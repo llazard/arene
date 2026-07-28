@@ -113,3 +113,33 @@ cycle. `FightManager` n'a pas une seule ligne a changer, car il ne connait que l
 `beats()`, jamais le detail de ses conditions. Si la regle avait ete ecrite directement dans
 `FightManager` (par exemple avec une suite de `if` sur les valeurs de l'enumeration), il aurait
 fallu aller la modifier egalement, en plus d'`Element`.
+
+## Etape 5
+
+Question : comparez votre version avec boucles et votre version avec streams pour le
+regroupement et le tri. Laquelle preferez-vous lire ? Laquelle avez-vous trouvee la plus facile
+a ecrire ? Que fait exactement groupingBy ?
+
+Reponse :
+
+Les deux versions font exactement la meme chose : regrouper les `Ranking` par combattant en
+additionnant leurs points, puis trier le resultat par points decroissants.
+
+La version avec boucles (`fightContest`) est plus longue : il faut declarer une `Map` vide, la
+remplir manuellement duel par duel avec `getOrDefault`, puis reconstruire une `List<Ranking>` a
+partir de cette `Map`. Chaque etape est explicite, ce qui la rend facile a suivre pas a pas,
+mais on voit surtout de la "plomberie" (creer, remplir, transformer) plutot que l'intention.
+
+La version avec streams (`fightContestUsingStreams`) est plus courte et, une fois qu'on connait
+le vocabulaire, elle se lit presque comme une phrase : "regrouper par combattant en additionnant
+les points, puis trier". Elle est plus agreable A LIRE une fois comprise, mais plus difficile A
+ECRIRE la premiere fois, car `Collectors.groupingBy` et `Collectors.summingInt` demandent de
+connaitre l'API des streams, alors que la version boucle ne demande que des notions deja vues
+(`for`, `Map`, `if`).
+
+`groupingBy` prend une fonction qui, pour chaque element du stream, calcule sa "cle" de
+regroupement (ici, `Ranking::getFighter`). Il produit une `Map` ou chaque cle distincte est
+associee a la liste des elements qui partagent cette cle. Combine a un deuxieme collecteur (ici
+`Collectors.summingInt`), au lieu de garder cette liste telle quelle, il l'agrege immediatement :
+chaque cle est alors associee directement a la somme des points de tous les `Ranking` qui lui
+correspondent, ce qui evite d'avoir a reparcourir la liste ensuite.

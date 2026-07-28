@@ -1,6 +1,8 @@
 import main.*;
 import main.Ranking;
 
+import java.util.List;
+
 void main() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15, Element.FIRE);
         System.out.println(bjorn.getInformation());
@@ -18,5 +20,11 @@ void main() {
 
         Ranking lyraVsSylve = FightManager.fight1v1(lyra, sylve);
         System.out.println(lyraVsSylve.getInformation());
+
+        System.out.println("Classement du tournoi :");
+        List<Ranking> tournament = FightManager.fightContest(List.of(bjorn, lyra, sylve));
+        for (Ranking ranking : tournament) {
+            System.out.println(ranking.getFighter().getName() + " : " + ranking.getPoints() + " points");
+        }
     }
 

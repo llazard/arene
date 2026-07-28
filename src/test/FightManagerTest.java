@@ -3,6 +3,8 @@ package test;
 import main.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class FightManagerTest {
@@ -47,5 +49,51 @@ class FightManagerTest {
 
         assertEquals(bjorn, ranking.getFighter());
         assertEquals(0, ranking.getPoints());
+    }
+
+    @Test
+    void contestRankingHasSameSizeAsFighterList() {
+        List<Ranking> tournament = FightManager.fightContest(List.of(bjorn, lyra, sylve));
+
+        assertEquals(3, tournament.size());
+    }
+
+    @Test
+    void contestPointsAreCumulatedPerFighter() {
+        List<Ranking> tournament = FightManager.fightContest(List.of(bjorn, lyra, sylve));
+
+        assertEquals(6, pointsOf(tournament, bjorn));
+        assertEquals(7, pointsOf(tournament, lyra));
+        assertEquals(11, pointsOf(tournament, sylve));
+    }
+
+    @Test
+    void contestIsSortedFromBestToWorst() {
+        List<Ranking> tournament = FightManager.fightContest(List.of(bjorn, lyra, sylve));
+
+        assertEquals(sylve, tournament.get(0).getFighter());
+        assertEquals(lyra, tournament.get(1).getFighter());
+        assertEquals(bjorn, tournament.get(2).getFighter());
+    }
+
+    @Test
+    void streamVersionGivesTheSameResultAsTheLoopVersion() {
+        List<Ranking> loopVersion = FightManager.fightContest(List.of(bjorn, lyra, sylve));
+        List<Ranking> streamVersion = FightManager.fightContestUsingStreams(List.of(bjorn, lyra, sylve));
+
+        assertEquals(loopVersion.size(), streamVersion.size());
+        for (int i = 0; i < loopVersion.size(); i++) {
+            assertEquals(loopVersion.get(i).getFighter(), streamVersion.get(i).getFighter());
+            assertEquals(loopVersion.get(i).getPoints(), streamVersion.get(i).getPoints());
+        }
+    }
+
+    private int pointsOf(List<Ranking> rankings, Fighter fighter) {
+        for (Ranking ranking : rankings) {
+            if (ranking.getFighter() == fighter) {
+                return ranking.getPoints();
+            }
+        }
+        throw new IllegalStateException("Combattant absent du classement : " + fighter.getName());
     }
 }
