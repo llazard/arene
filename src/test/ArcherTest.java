@@ -119,28 +119,28 @@ class ArcherTest {
     }
 
     @Test
-    void laCapaciteSpecialeEstSpeedPlusStrengthDiviseParDeux() {
+    void specialAbilityIsSpeedPlusStrengthDividedByTwo() {
         Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
         assertEquals(32, sylve.specialAbility());
     }
 
     @Test
-    void laProuesseEstPrecisionDiviseParCinq() {
+    void featIsPrecisionDividedByFive() {
         Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
         assertEquals(5, sylve.feat());
     }
 
     @Test
-    void leModificateurEstCeluiParDefautSpeedDiviseParDix() {
+    void modifierIsTheDefaultSpeedDividedByTen() {
         Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
         assertEquals(2, sylve.modifier());
     }
 
     @Test
-    void laPuissanceEstLaSommeDeTout() {
+    void powerIsTheSumOfEverything() {
         Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
         assertEquals(176, sylve.power());

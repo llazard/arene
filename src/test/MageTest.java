@@ -77,28 +77,28 @@ class MageTest {
     }
 
     @Test
-    void laCapaciteSpecialeEstSpeedFoisDeux() {
+    void specialAbilityIsSpeedTimesTwo() {
         Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
 
         assertEquals(40, lyra.specialAbility());
     }
 
     @Test
-    void laProuesseEstManaDiviseParHuit() {
+    void featIsManaDividedByEight() {
         Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
 
         assertEquals(5, lyra.feat());
     }
 
     @Test
-    void leModificateurEstCeluiParDefautSpeedDiviseParDix() {
+    void modifierIsTheDefaultSpeedDividedByTen() {
         Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
 
         assertEquals(2, lyra.modifier());
     }
 
     @Test
-    void laPuissanceEstLaSommeDeTout() {
+    void powerIsTheSumOfEverything() {
         Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
 
         assertEquals(173, lyra.power());

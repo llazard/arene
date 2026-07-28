@@ -77,28 +77,28 @@ class WarriorTest {
     }
 
     @Test
-    void laCapaciteSpecialeEstStrengthFoisDeuxMoinsSpeed() {
+    void specialAbilityIsStrengthTimesTwoMinusSpeed() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
 
         assertEquals(34, bjorn.specialAbility());
     }
 
     @Test
-    void laProuesseEstRageDiviseParTrois() {
+    void featIsRageDividedByThree() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
 
         assertEquals(5, bjorn.feat());
     }
 
     @Test
-    void leModificateurEstRageDiviseParQuatre() {
+    void modifierIsRageDividedByFour() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
 
         assertEquals(3, bjorn.modifier());
     }
 
     @Test
-    void laPuissanceEstLaSommeDeTout() {
+    void powerIsTheSumOfEverything() {
         Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
 
         assertEquals(174, bjorn.power());
