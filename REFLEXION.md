@@ -32,3 +32,31 @@ jeu, on ne voudrait probablement pas que toute l'application plante a cause d'un
 valeur invalide (par exemple saisie par un joueur) : on entourerait la creation d'un
 `try/catch` pour afficher un message clair au joueur et lui redemander une valeur correcte,
 plutot que de laisser l'exception remonter jusqu'a la JVM.
+
+## Etape 2
+
+Question : pour chacune des quatre methodes (specialAbility, feat, modifier, power), indiquez
+ou vous l'avez definie et pourquoi. Laquelle est ecrite une seule fois tout en donnant un
+resultat different selon l'ecole ? Comment est-ce possible ?
+
+Reponse :
+
+- `specialAbility()` : abstraite dans `Fighter`, definie dans chaque ecole (`Warrior`,
+  `Mage`, `Archer`). La formule est totalement differente d'une ecole a l'autre, il n'existe
+  pas de version "par defaut" qui aurait un sens : chaque fille doit obligatoirement fournir
+  la sienne.
+- `feat()` : meme raisonnement, abstraite dans `Fighter`, definie dans chaque fille. En plus
+  d'avoir une formule differente, elle porte sur l'attribut propre (rage, mana, precision), qui
+  n'existe que dans la classe concernee.
+- `modifier()` : concrete dans `Fighter`, avec la valeur par defaut `speed / 10`. Seul
+  `Warrior` la redefinit (`rage / 4`), car deux ecoles sur trois (Mage et Archer) utilisent le
+  comportement par defaut tel quel : ca n'aurait pas de sens de le recopier dans chacune.
+- `power()` : concrete dans `Fighter`, et ecrite une seule fois pour toutes les ecoles.
+
+`power()` est justement la reponse a la deuxieme question : une seule methode, un resultat
+different par ecole. C'est possible grace au polymorphisme. Le code de `power()` appelle
+`this.specialAbility()`, `this.feat()` et `this.modifier()` sans jamais savoir si `this` est un
+`Warrior`, un `Mage` ou un `Archer`. Au moment de l'execution, Java regarde le type reel de
+l'objet et va chercher la version de la methode que CET objet a redefinie. C'est la liaison
+dynamique : le texte de `power()` ne change jamais, mais les methodes qu'il appelle a
+l'interieur, elles, changent selon qui l'appelle.

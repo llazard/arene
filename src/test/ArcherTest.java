@@ -117,4 +117,32 @@ class ArcherTest {
                 () -> new main.Archer("Sylve", 95, 19, 23, precision));
         assertTrue(error.getMessage().contains("precision"));
     }
+
+    @Test
+    void laCapaciteSpecialeEstSpeedPlusStrengthDiviseParDeux() {
+        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
+
+        assertEquals(32, sylve.specialAbility());
+    }
+
+    @Test
+    void laProuesseEstPrecisionDiviseParCinq() {
+        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
+
+        assertEquals(5, sylve.feat());
+    }
+
+    @Test
+    void leModificateurEstCeluiParDefautSpeedDiviseParDix() {
+        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
+
+        assertEquals(2, sylve.modifier());
+    }
+
+    @Test
+    void laPuissanceEstLaSommeDeTout() {
+        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
+
+        assertEquals(176, sylve.power());
+    }
 }

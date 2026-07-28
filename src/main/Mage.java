@@ -30,6 +30,16 @@ public class Mage extends Fighter {
     }
 
     @Override
+    public int specialAbility() {
+        return getSpeed() * 2;
+    }
+
+    @Override
+    public int feat() {
+        return mana / 8;
+    }
+
+    @Override
     public String getInformation() {
         return super.getInformation() + ", mana=" + mana;
     }

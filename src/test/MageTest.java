@@ -75,4 +75,32 @@ class MageTest {
                 () -> new Mage("Lyra", 90, 16, 20, 49));
         assertTrue(error.getMessage().contains("mana"));
     }
+
+    @Test
+    void laCapaciteSpecialeEstSpeedFoisDeux() {
+        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
+
+        assertEquals(40, lyra.specialAbility());
+    }
+
+    @Test
+    void laProuesseEstManaDiviseParHuit() {
+        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
+
+        assertEquals(5, lyra.feat());
+    }
+
+    @Test
+    void leModificateurEstCeluiParDefautSpeedDiviseParDix() {
+        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
+
+        assertEquals(2, lyra.modifier());
+    }
+
+    @Test
+    void laPuissanceEstLaSommeDeTout() {
+        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
+
+        assertEquals(173, lyra.power());
+    }
 }

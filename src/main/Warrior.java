@@ -30,6 +30,22 @@ public class Warrior extends Fighter {
     }
 
     @Override
+    public int specialAbility() {
+        return getStrength() * 2 - getSpeed();
+    }
+
+    @Override
+    public int feat() {
+        return rage / 3;
+    }
+
+    // Le Guerrier est le seul a ne pas utiliser le modificateur par defaut de la classe mere.
+    @Override
+    public int modifier() {
+        return rage / 4;
+    }
+
+    @Override
     public String getInformation() {
         return super.getInformation() + ", rage=" + rage;
     }

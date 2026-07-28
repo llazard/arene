@@ -40,9 +40,28 @@ public abstract class Fighter {
         return name;
     }
 
+    // Formule propre a chaque ecole : pas de valeur par defaut qui aurait du sens ici.
+    public abstract int specialAbility();
+
+    // Formule propre a chaque ecole, appliquee a son attribut propre (rage, mana, precision...).
+    public abstract int feat();
+
+    // Valeur par defaut commune a deux ecoles sur trois : seul le Guerrier la redefinit.
+    public int modifier() {
+        return speed / 10;
+    }
+
+    // Ecrite une seule fois : elle donne pourtant un resultat different pour chaque ecole,
+    // car specialAbility() et feat() sont redefinies plus bas dans la hierarchie (polymorphisme).
+    public int power() {
+        return hp + strength + speed + specialAbility() + feat() + modifier();
+    }
+
     // Chaque ecole ajoute son propre attribut a cette description en redefinissant cette methode.
     public String getInformation() {
-        return name + " : hp=" + hp + ", strength=" + strength + ", speed=" + speed;
+        return name + " : hp=" + hp + ", strength=" + strength + ", speed=" + speed
+                + ", specialAbility=" + specialAbility() + ", feat=" + feat()
+                + ", modifier=" + modifier() + ", power=" + power();
     }
 
     

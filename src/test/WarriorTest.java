@@ -75,4 +75,32 @@ class WarriorTest {
                 () -> new Warrior("Bjorn", 100, 22, 10, 19));
         assertTrue(error.getMessage().contains("rage"));
     }
+
+    @Test
+    void laCapaciteSpecialeEstStrengthFoisDeuxMoinsSpeed() {
+        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
+
+        assertEquals(34, bjorn.specialAbility());
+    }
+
+    @Test
+    void laProuesseEstRageDiviseParTrois() {
+        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
+
+        assertEquals(5, bjorn.feat());
+    }
+
+    @Test
+    void leModificateurEstRageDiviseParQuatre() {
+        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
+
+        assertEquals(3, bjorn.modifier());
+    }
+
+    @Test
+    void laPuissanceEstLaSommeDeTout() {
+        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
+
+        assertEquals(174, bjorn.power());
+    }
 }

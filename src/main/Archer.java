@@ -30,6 +30,16 @@ public class Archer extends Fighter {
     }
 
     @Override
+    public int specialAbility() {
+        return getSpeed() + getStrength() / 2;
+    }
+
+    @Override
+    public int feat() {
+        return precision / 5;
+    }
+
+    @Override
     public String getInformation() {
         return super.getInformation() + ", precision=" + precision;
     }
