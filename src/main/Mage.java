@@ -1,5 +1,7 @@
+package main;
+
 /**
- * Mage : hp 88-98, strength 14-18, speed 18-22, mana 32-48.
+ * main.Mage : hp 88-98, strength 14-18, speed 18-22, mana 32-48.
  */
 public class Mage extends Fighter {
 

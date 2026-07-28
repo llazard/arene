@@ -1,3 +1,5 @@
+package main;
+
 /**
  * Classe mere de tous les combattants.
  * Elle porte ce qui est commun aux trois ecoles : le nom et les trois statistiques de base.

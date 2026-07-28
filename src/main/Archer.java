@@ -1,5 +1,7 @@
+package main;
+
 /**
- * Archer : hp 90-100, strength 17-21, speed 21-25, precision 20-30.
+ * main.Archer : hp 90-100, strength 17-21, speed 21-25, precision 20-30.
  */
 public class Archer extends Fighter {
 

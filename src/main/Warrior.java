@@ -1,3 +1,5 @@
+package main;
+
 /**
  * Guerrier : hp 96-106, strength 20-24, speed 8-12, rage 12-18.
  */
