@@ -17,7 +17,7 @@ class FightManagerTest {
     private final Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
 
     @Test
-    void leVainqueurEstLePremierQuandIlEstLePlusPuissant() {
+    void winnerIsFirstWhenMorePowerful() {
         Ranking ranking = FightManager.fight1v1(bjorn, lyra);
 
         assertSame(bjorn, ranking.getFighter());
@@ -25,7 +25,7 @@ class FightManagerTest {
     }
 
     @Test
-    void leVainqueurEstLeSecondQuandIlEstLePlusPuissant() {
+    void winnerIsSecondWhenMorePowerful() {
         Ranking ranking = FightManager.fight1v1(bjorn, sylve);
 
         assertSame(sylve, ranking.getFighter());
@@ -33,7 +33,7 @@ class FightManagerTest {
     }
 
     @Test
-    void enCasDEgaliteLePremierEstRetenuAvecZeroPoint() {
+    void tieKeepsFirstWithZeroPoints() {
         Warrior bjornClone = new Warrior("BjornClone", 100, 22, 10, 15);
 
         Ranking ranking = FightManager.fight1v1(bjorn, bjornClone);
