@@ -30,7 +30,7 @@ src/
     Mage.java            hp 88-98,  strength 14-18, speed 18-22, mana 32-48
     Archer.java          hp 90-100, strength 17-21, speed 21-25, precision 20-30
   test/
-    WarriorTest.java     construction valide + refus de chaque borne
+    WarriorTest.java     construction valide, refus de chaque borne, valeurs des formules
     MageTest.java
     ArcherTest.java
 ```
@@ -38,20 +38,26 @@ src/
 Ou vit quoi, et pourquoi :
 
 - **Dans `Fighter`** : ce qui est identique pour les trois ecoles — les trois statistiques de
-  base et leurs getters, le helper `validateAttribute`, et `getInformation()`.
+  base et leurs getters, le helper `validateAttribute`, `getInformation()`, `modifier()`
+  (valeur par defaut `speed / 10`) et `power()`.
 - **Dans chaque ecole** : ses bornes (constantes `HP_MIN`, `HP_MAX`...), son attribut propre
-  avec son getter, et la redefinition de `getInformation()` qui ajoute cet attribut a la
-  description commune.
+  avec son getter, ses formules `specialAbility()` et `feat()`, et la redefinition de
+  `getInformation()` qui ajoute cet attribut a la description commune.
+- **Redefini une seule fois** : `modifier()` chez le `Warrior` (`rage / 4`), la seule ecole a ne
+  pas utiliser le defaut.
 
 ## Combattants de reference
 
 Les trois combattants du brief, utilises tels quels dans les tests :
 
-| Combattant | Statistiques |
-|---|---|
-| Warrior « Bjorn » | hp 100, strength 22, speed 10, rage 15 |
-| Mage « Lyra » | hp 90, strength 16, speed 20, mana 40 |
-| Archer « Sylve » | hp 95, strength 19, speed 23, precision 25 |
+| Combattant | Stats | Capacite | Prouesse | Modif. | Puissance |
+|---|---|---|---|---|---|
+| Warrior « Bjorn » — hp 100, strength 22, speed 10, rage 15 | 132 | 34 | 5 | 3 | **174** |
+| Mage « Lyra » — hp 90, strength 16, speed 20, mana 40 | 126 | 40 | 5 | 2 | **173** |
+| Archer « Sylve » — hp 95, strength 19, speed 23, precision 25 | 137 | 32 | 5 | 2 | **176** |
+
+Si vos calculs a la main ne tombent pas sur ces valeurs, relisez le point sur la division
+entiere plus bas.
 
 ---
 
@@ -144,4 +150,77 @@ ne se termine jamais, aucune reference n'est rendue a l'appelant : la variable n
 affectee, et le ramasse-miettes recupere l'objet. Du point de vue du programme, ce combattant
 invalide n'a jamais existe.
 
-C'est la question de reflexion de cette etape, detaillee dans `REFLEXION.md`.
+C'est la question de reflexion de l'etape 1, detaillee dans `REFLEXION.md`.
+
+## 5. `power()` et le type reel de l'objet
+
+`power()` est ecrit **une seule fois**, dans `Fighter` :
+
+```java
+public int power() {
+    return hp + strength + speed + specialAbility() + feat() + modifier();
+}
+```
+
+Son texte ne change jamais. Pourtant il donne 174 pour Bjorn, 173 pour Lyra et 176 pour Sylve.
+
+La raison : quand `power()` appelle `specialAbility()`, Java ne regarde pas le type ecrit dans
+le code, il regarde le **type reel de l'objet** qui a ete cree avec `new`. Si l'objet est un
+`Warrior`, c'est la version `Warrior` qui part, meme si le code qui l'appelle se trouve dans
+`Fighter` et ne sait absolument pas ce qu'est un `Warrior`.
+
+```java
+Fighter f = new Warrior("Bjorn", 100, 22, 10, 15);
+f.power();   // appelle Warrior.specialAbility(), Warrior.feat(), Warrior.modifier()
+```
+
+Ce choix ne se fait pas a la compilation mais **a l'execution**, en fonction de l'objet reel :
+c'est la liaison dynamique. C'est ce qui permet d'ecrire la formule de la puissance une fois
+pour toutes, et d'obtenir malgre tout un resultat different par ecole. Si demain une quatrieme
+ecole arrive, `power()` n'a pas une ligne a changer.
+
+## 6. `abstract` : rendre une methode obligatoire
+
+```java
+public abstract int specialAbility();
+```
+
+Une methode `abstract` est **declaree sans corps**. La classe mere dit « tout combattant sait
+faire ca », sans dire comment. Consequence : **toute classe fille concrete est obligee de la
+definir**. Si on oublie, ce n'est pas un bug decouvert plus tard a l'execution — **le projet ne
+compile pas** (on revient au point 1). Le compilateur garantit qu'aucun combattant ne peut
+exister sans sa formule.
+
+Corollaire : une classe abstraite ne s'instancie pas. `new Fighter(...)` est refuse a la
+compilation, et c'est logique — elle est incomplete, il lui manque justement ces methodes.
+
+### La regle de decision
+
+**Chaque methode doit avoir un comportement pour toutes les classes.** Il n'y a que deux facons
+d'y arriver, et il faut choisir consciemment :
+
+| Situation | Solution | Exemple |
+|---|---|---|
+| Un comportement a du sens par defaut pour la plupart des ecoles | methode **concrete** dans la mere, redefinie seulement par les exceptions | `modifier()` = `speed / 10`, redefini uniquement par `Warrior` (`rage / 4`) |
+| Aucune valeur par defaut n'aurait de sens | methode **abstract** dans la mere + definition systematique dans chaque fille | `specialAbility()`, `feat()` |
+
+Les deux erreurs a eviter :
+
+- **recopier la meme methode dans les trois filles** : c'est le signe qu'elle appartient a la
+  mere ;
+- **mettre dans la mere une formule qui ne vaut que pour une ecole** : les deux autres en
+  heriteraient a tort.
+
+Cas particulier interessant : `feat()` est abstraite non seulement parce que la formule change,
+mais parce qu'elle porte sur `rage`, `mana` ou `precision` — des attributs qui **n'existent
+meme pas** dans la classe mere. Elle ne pourrait donc pas y etre ecrite.
+
+## 7. La division entiere tronque
+
+Toutes les formules travaillent sur des `int`. `rage / 4` avec une rage de 15 donne **3**, pas
+3,75. Java coupe la partie decimale, il n'arrondit pas. Si vos calculs a la main ne tombent pas
+sur les valeurs du tableau de reference, c'est presque toujours ca.
+
+Attention aussi a la priorite des operateurs : `getSpeed() + getStrength() / 2` vaut
+`speed + (strength / 2)`, soit 23 + 9 = **32** pour Sylve, et non `(speed + strength) / 2` qui
+donnerait 21.
