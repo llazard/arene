@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MageTest {
 
@@ -21,49 +22,57 @@ class MageTest {
 
     @Test
     void hpTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 87, 16, 20, 40));
+        assertTrue(error.getMessage().contains("hp"));
     }
 
     @Test
     void hpTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 99, 16, 20, 40));
+        assertTrue(error.getMessage().contains("hp"));
     }
 
     @Test
     void strengthTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 13, 20, 40));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void strengthTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 19, 20, 40));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void speedTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 16, 17, 40));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void speedTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 16, 23, 40));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void manaTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 16, 20, 31));
+        assertTrue(error.getMessage().contains("mana"));
     }
 
     @Test
     void manaTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 16, 20, 49));
+        assertTrue(error.getMessage().contains("mana"));
     }
 }

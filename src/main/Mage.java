@@ -18,18 +18,10 @@ public class Mage extends Fighter {
 
     public Mage(String name, int hp, int strength, int speed, int mana) {
         super(name, hp, strength, speed);
-        if (hp < HP_MIN || hp > HP_MAX) {
-            throw new IllegalArgumentException("hp doit etre compris entre " + HP_MIN + " et " + HP_MAX);
-        }
-        if (strength < STRENGTH_MIN || strength > STRENGTH_MAX) {
-            throw new IllegalArgumentException("strength doit etre compris entre " + STRENGTH_MIN + " et " + STRENGTH_MAX);
-        }
-        if (speed < SPEED_MIN || speed > SPEED_MAX) {
-            throw new IllegalArgumentException("speed doit etre compris entre " + SPEED_MIN + " et " + SPEED_MAX);
-        }
-        if (mana < MANA_MIN || mana > MANA_MAX) {
-            throw new IllegalArgumentException("mana doit etre compris entre " + MANA_MIN + " et " + MANA_MAX);
-        }
+        validateAttribute(hp, HP_MIN, HP_MAX, "hp");
+        validateAttribute(strength, STRENGTH_MIN, STRENGTH_MAX, "strength");
+        validateAttribute(speed, SPEED_MIN, SPEED_MAX, "speed");
+        validateAttribute(mana, MANA_MIN, MANA_MAX, "mana");
         this.mana = mana;
     }
 

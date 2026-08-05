@@ -5,65 +5,116 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ArcherTest {
 
     @Test
     void constructsWithValidValues() {
-        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
+        // GIVEN des valeurs toutes valides
+        String name = "Sylve";
+        int hp = 95;
+        int strength = 19;
+        int speed = 23;
+        int precision = 25;
 
-        assertEquals("Sylve", sylve.getName());
-        assertEquals(95, sylve.getHp());
-        assertEquals(19, sylve.getStrength());
-        assertEquals(23, sylve.getSpeed());
-        assertEquals(25, sylve.getPrecision());
+        // WHEN je construis l'archer
+        Archer sylve = new Archer(name, hp, strength, speed, precision);
+
+        // THEN l'archer porte bien ces valeurs
+        assertEquals(name, sylve.getName());
+        assertEquals(hp, sylve.getHp());
+        assertEquals(strength, sylve.getStrength());
+        assertEquals(speed, sylve.getSpeed());
+        assertEquals(precision, sylve.getPrecision());
     }
 
     @Test
     void hpTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 89, 19, 23, 25));
+        // GIVEN un hp trop bas (89, en dessous de la borne min 90)
+        int hp = 89;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new Archer("Sylve", hp, 19, 23, 25));
+        assertTrue(error.getMessage().contains("hp"));
     }
 
     @Test
     void hpTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 101, 19, 23, 25));
+        // GIVEN un hp trop haut (101, au dessus de la borne max 100)
+        int hp = 101;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new Archer("Sylve", hp, 19, 23, 25));
+        assertTrue(error.getMessage().contains("hp"));
+
     }
 
     @Test
     void strengthTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 16, 23, 25));
+        // GIVEN une strength trop basse (16, en dessous de la borne min 17)
+        int strength = 16;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new main.Archer("Sylve", 95, strength, 23, 25));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void strengthTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 22, 23, 25));
+        // GIVEN une strength trop haute (22, au dessus de la borne max 21)
+        int strength = 22;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new Archer("Sylve", 95, strength, 23, 25));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void speedTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 19, 20, 25));
+        // GIVEN une speed trop basse (20, en dessous de la borne min 21)
+        int speed = 20;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new main.Archer("Sylve", 95, 19, speed, 25));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void speedTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 19, 26, 25));
+        // GIVEN une speed trop haute (26, au dessus de la borne max 25)
+        int speed = 26;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new main.Archer("Sylve", 95, 19, speed, 25));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void precisionTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 19, 23, 19));
+        // GIVEN une precision trop basse (19, en dessous de la borne min 20)
+        int precision = 19;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new main.Archer("Sylve", 95, 19, 23, precision));
+        assertTrue(error.getMessage().contains("precision"));
     }
 
     @Test
     void precisionTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
-                () -> new Archer("Sylve", 95, 19, 23, 31));
+        // GIVEN une precision trop haute (31, au dessus de la borne max 30)
+        int precision = 31;
+
+        // WHEN je construis l'archer / THEN une exception est levee
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
+                () -> new main.Archer("Sylve", 95, 19, 23, precision));
+        assertTrue(error.getMessage().contains("precision"));
     }
 }

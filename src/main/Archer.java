@@ -18,18 +18,10 @@ public class Archer extends Fighter {
 
     public Archer(String name, int hp, int strength, int speed, int precision) {
         super(name, hp, strength, speed);
-        if (hp < HP_MIN || hp > HP_MAX) {
-            throw new IllegalArgumentException("hp doit etre compris entre " + HP_MIN + " et " + HP_MAX);
-        }
-        if (strength < STRENGTH_MIN || strength > STRENGTH_MAX) {
-            throw new IllegalArgumentException("strength doit etre compris entre " + STRENGTH_MIN + " et " + STRENGTH_MAX);
-        }
-        if (speed < SPEED_MIN || speed > SPEED_MAX) {
-            throw new IllegalArgumentException("speed doit etre compris entre " + SPEED_MIN + " et " + SPEED_MAX);
-        }
-        if (precision < PRECISION_MIN || precision > PRECISION_MAX) {
-            throw new IllegalArgumentException("precision doit etre compris entre " + PRECISION_MIN + " et " + PRECISION_MAX);
-        }
+        validateAttribute(hp, HP_MIN, HP_MAX, "hp");
+        validateAttribute(strength, STRENGTH_MIN, STRENGTH_MAX, "strength");
+        validateAttribute(speed, SPEED_MIN, SPEED_MAX, "speed");
+        validateAttribute(precision, PRECISION_MIN, PRECISION_MAX, "precision");
         this.precision = precision;
     }
 

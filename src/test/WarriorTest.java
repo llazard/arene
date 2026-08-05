@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WarriorTest {
 
@@ -21,49 +22,57 @@ class WarriorTest {
 
     @Test
     void hpTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 95, 22, 10, 15));
+        assertTrue(error.getMessage().contains("hp"));
     }
 
     @Test
     void hpTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 107, 22, 10, 15));
+        assertTrue(error.getMessage().contains("hp"));
     }
 
     @Test
     void strengthTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 19, 10, 15));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void strengthTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 25, 10, 15));
+        assertTrue(error.getMessage().contains("strength"));
     }
 
     @Test
     void speedTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 7, 15));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void speedTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 13, 15));
+        assertTrue(error.getMessage().contains("speed"));
     }
 
     @Test
     void rageTooLowThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 10, 11));
+        assertTrue(error.getMessage().contains("rage"));
     }
 
     @Test
     void rageTooHighThrows() {
-        assertThrows(IllegalArgumentException.class,
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 10, 19));
+        assertTrue(error.getMessage().contains("rage"));
     }
 }
