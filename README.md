@@ -1,14 +1,11 @@
 # L'Arene — correction
 
-Correction du brief *L'Arene* (formation CDA, Java + JUnit 5). Trois ecoles de combat
-(Guerrier, Mage, Archer) creent des combattants dont chaque statistique est choisie dans les
-bornes de son ecole, puis on les fait s'affronter.
+Correction du brief *L'Arene*. Trois ecoles de combat (Guerrier, Mage, Archer) creent des 
+combattants dont chaque statistique est choisie dans les bornes de son ecole, puis on les fait s'affronter.
 
 ## Organisation des branches
 
-Chaque etape du brief a sa branche, et chacune contient tout ce qui precede : les tests des
-etapes anterieures restent verts. Ce README et `REFLEXION.md` grandissent de la meme facon —
-sur chaque branche, ils ne parlent que de ce que la branche contient reellement.
+Chaque etape du brief a sa branche : 
 
 | Branche | Contenu |
 |---|---|
@@ -92,16 +89,14 @@ Autrement dit : **le test est OK si le code est KO, et KO si le code est OK.** U
 `hpTooLowThrows` qui passe au rouge ne veut pas dire « le constructeur a plante », il veut dire
 l'inverse : le constructeur a **accepte** une valeur qu'il aurait du refuser.
 
-### Le piege dans le piege
+## 3. Comment verifier que la bonne exception est levée
 
 `assertThrows` verifie seulement qu'une exception **du bon type** a ete levee. Il ne dit pas
 laquelle. Avec quatre attributs a valider et huit tests de bornes par ecole, c'est vite
 ingerable : un test cense verifier que `hp` est refuse peut passer au vert parce que c'est la
-validation de `speed` qui a leve — par exemple si on s'est trompe en recopiant les valeurs du
-test. Le test est vert, il ne teste pas ce qu'on croit, et il resterait vert meme si la
-validation de `hp` disparaissait completement.
-
-D'ou l'assertion supplementaire sur le message :
+validation de `speed` qui a leve (un erreur de copier coller est vite arrivée). 
+Le test est vert, il ne teste pas ce qu'on croit, et il resterait vert meme si la
+validation de `hp` disparaissait completement. D'ou l'assertion supplementaire sur le message :
 
 ```java
 IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
@@ -113,16 +108,14 @@ On ne verifie plus seulement qu'il y a eu une erreur, mais qu'on est bien tombe 
 bonne**. C'est aussi ce qui justifie de construire le message a partir du nom de l'attribut
 dans `validateAttribute` : sans message parlant, il n'y a rien a assertionner.
 
-## 3. Ne pas oublier les getters
+## 4. Ne pas oublier les getters
 
 Les attributs d'un objet doivent etre **prives** : `private final int hp;`. C'est
 l'encapsulation — personne ne peut les lire ni les modifier directement depuis l'exterieur de
 la classe.
 
-La consequence est tres concrete : sans getter, votre objet est une boite noire. Le `Main` ne
-peut rien afficher, et surtout **les tests ne peuvent rien verifier**. Le code compile
-parfaitement, il ne sert juste a rien. C'est pour ca que `constructsWithValidValues` a besoin
-de `getName()`, `getHp()`, `getStrength()`, `getSpeed()` et du getter de l'attribut propre.
+La consequence est tres concrete : sans getter, votre objet est une boite noire. **Les tests ne peuvent rien verifier** et on ne peut pas réccupèrer les valeur ailleurs que dans leurs propre classe. 
+C'est pour ca que `constructsWithValidValues` a besoin de `getName()`, `getHp()`, `getStrength()`, `getSpeed()` et du getter de l'attribut propre.
 
 Ou les placer suit la meme logique que le reste :
 
@@ -131,10 +124,7 @@ Ou les placer suit la meme logique que le reste :
 - dans chaque ecole, le getter de son attribut propre (`getRage`, `getMana`, `getPrecision`),
   parce que cet attribut n'existe que la.
 
-La combinaison `private` + `final` + getter donne exactement ce qu'on veut ici : une valeur
-fixee une fois pour toutes a la construction, lisible partout, modifiable nulle part.
-
-## 4. `super(...)` s'execute avant votre validation
+## 5. `super(...)` s'execute avant votre validation
 
 L'appel au constructeur de la classe mere passe **toujours** en premier, c'est impose par Java.
 Les champs sont donc bien affectes, *puis* la validation leve.
