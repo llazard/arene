@@ -37,7 +37,7 @@ plutot que de laisser l'exception remonter jusqu'a la JVM.
 
 Question : pour chacune des quatre methodes (specialAbility, feat, modifier, power), indiquez
 ou vous l'avez definie et pourquoi. Laquelle est ecrite une seule fois tout en donnant un
-resultat different selon l'ecole ? Comment est-ce possible ?
+ranking different selon l'ecole ? Comment est-ce possible ?
 
 Reponse :
 
@@ -53,7 +53,7 @@ Reponse :
   comportement par defaut tel quel : ca n'aurait pas de sens de le recopier dans chacune.
 - `power()` : concrete dans `Fighter`, et ecrite une seule fois pour toutes les ecoles.
 
-`power()` est justement la reponse a la deuxieme question : une seule methode, un resultat
+`power()` est justement la reponse a la deuxieme question : une seule methode, un ranking
 different par ecole. C'est possible grace au polymorphisme. Le code de `power()` appelle
 `this.specialAbility()`, `this.feat()` et `this.modifier()` sans jamais savoir si `this` est un
 `Warrior`, un `Mage` ou un `Archer`. Au moment de l'execution, Java regarde le type reel de

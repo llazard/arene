@@ -1,14 +1,10 @@
 package test;
 
-import main.Archer;
-import main.FightManager;
-import main.Mage;
+import main.*;
 import main.Ranking;
-import main.Warrior;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 class FightManagerTest {
 
@@ -20,7 +16,7 @@ class FightManagerTest {
     void winnerIsFirstWhenMorePowerful() {
         Ranking ranking = FightManager.fight1v1(bjorn, lyra);
 
-        assertSame(bjorn, ranking.getFighter());
+        assertEquals(bjorn, ranking.getFighter());
         assertEquals(1, ranking.getPoints());
     }
 
@@ -28,7 +24,7 @@ class FightManagerTest {
     void winnerIsSecondWhenMorePowerful() {
         Ranking ranking = FightManager.fight1v1(bjorn, sylve);
 
-        assertSame(sylve, ranking.getFighter());
+        assertEquals(sylve, ranking.getFighter());
         assertEquals(2, ranking.getPoints());
     }
 
@@ -38,7 +34,7 @@ class FightManagerTest {
 
         Ranking ranking = FightManager.fight1v1(bjorn, bjornClone);
 
-        assertSame(bjorn, ranking.getFighter());
+        assertEquals(bjorn, ranking.getFighter());
         assertEquals(0, ranking.getPoints());
     }
 }

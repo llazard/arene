@@ -23,16 +23,20 @@ sur chaque branche, ils ne parlent que de ce que la branche contient reellement.
 
 ```
 src/
-  Main.java              cree un combattant de chaque ecole et les affiche
+  Main.java              cree un combattant de chaque ecole, les affiche, puis les fait
+                         s'affronter deux a deux
   main/
     Fighter.java         classe mere abstraite : nom, hp, strength, speed
     Warrior.java         hp 96-106, strength 20-24, speed 8-12, rage 12-18
     Mage.java            hp 88-98,  strength 14-18, speed 18-22, mana 32-48
     Archer.java          hp 90-100, strength 17-21, speed 21-25, precision 20-30
+    FightManager.java    fight1v1 : compare deux combattants, renvoie un Ranking
+    Ranking.java         ranking d'un duel : le combattant retenu et son ecart de puissance
   test/
     WarriorTest.java     construction valide, refus de chaque borne, valeurs des formules
     MageTest.java
     ArcherTest.java
+    FightManagerTest.java  duel gagne par le premier, gagne par le second, match nul
 ```
 
 Ou vit quoi, et pourquoi :
@@ -45,6 +49,9 @@ Ou vit quoi, et pourquoi :
   `getInformation()` qui ajoute cet attribut a la description commune.
 - **Redefini une seule fois** : `modifier()` chez le `Warrior` (`rage / 4`), la seule ecole a ne
   pas utiliser le defaut.
+- **Hors de la hierarchie** : `FightManager` et `Ranking` ne sont pas des combattants et n'heritent
+  de rien. Le premier organise les duels, le second porte leur ranking — deux roles que personne
+  dans la hierarchie des `Fighter` n'avait a assumer.
 
 ## Combattants de reference
 
@@ -83,14 +90,14 @@ Comment les distinguer en pratique : une erreur de compilation est signalee **av
 n'ayez lance quoi que ce soit (souligne en rouge dans IntelliJ, le bouton Run echoue tout de
 suite). Une exception s'affiche **pendant** l'execution, sous forme de trace de pile dans la
 console, apres que les lignes precedentes se sont deja executees et ont deja affiche leur
-resultat.
+ranking.
 
 ## 2. Le casse-tete de `assertThrows`
 
 `assertThrows` fonctionne **a l'envers** de toutes les autres assertions, et c'est le piege
 numero un de cette etape.
 
-- `assertEquals(100, bjorn.getHp())` : vert si le code donne le bon resultat.
+- `assertEquals(100, bjorn.getHp())` : vert si le code donne le bon ranking.
 - `assertThrows(IllegalArgumentException.class, () -> new Warrior(...))` : vert si le code
   **echoue**.
 
@@ -176,7 +183,7 @@ f.power();   // appelle Warrior.specialAbility(), Warrior.feat(), Warrior.modifi
 
 Ce choix ne se fait pas a la compilation mais **a l'execution**, en fonction de l'objet reel :
 c'est la liaison dynamique. C'est ce qui permet d'ecrire la formule de la puissance une fois
-pour toutes, et d'obtenir malgre tout un resultat different par ecole. Si demain une quatrieme
+pour toutes, et d'obtenir malgre tout un ranking different par ecole. Si demain une quatrieme
 ecole arrive, `power()` n'a pas une ligne a changer.
 
 ## 6. `abstract` : rendre une methode obligatoire
@@ -224,3 +231,72 @@ sur les valeurs du tableau de reference, c'est presque toujours ca.
 Attention aussi a la priorite des operateurs : `getSpeed() + getStrength() / 2` vaut
 `speed + (strength / 2)`, soit 23 + 9 = **32** pour Sylve, et non `(speed + strength) / 2` qui
 donnerait 21.
+
+## 8. `static` : une methode qui n'a besoin d'aucun objet
+
+Un `Warrior` doit etre cree avec `new` parce que chaque guerrier a **ses** valeurs : son `hp`, sa
+`strength`, sa `rage`, rangees dans ses propres champs. Sans objet, il n'y a rien pour les porter.
+
+`FightManager` n'a rien de tout ca. `fight1v1` ne lit et n'ecrit aucun champ qui lui
+appartiendrait : elle prend deux combattants en parametres, compare leur `power()` et renvoie un
+`Ranking`. Comme elle n'a besoin d'aucun etat propre, elle n'a pas besoin d'objet pour exister.
+
+```java
+Ranking ranking = FightManager.fight1v1(bjorn, lyra);   // aucun new FightManager()
+```
+
+La question a se poser devant **chaque** methode, une par une : *ai-je besoin de lire ou de
+modifier les attributs d'un objet precis — donc d'utiliser `this` — pour faire ce travail ?* Si
+oui, methode d'instance. Si elle se contente de transformer ce qu'on lui donne en parametre, elle
+peut etre `static`.
+
+Ce n'est donc pas une propriete de la classe, mais de la methode : une classe qu'on instancie
+normalement peut tres bien heberger des methodes `static` a cote de ses methodes d'instance. Les
+deux ne s'excluent pas.
+
+Par exemple on pourrait ajouter dans `Warrior` en donne l'exemple. Le cri de guerre est le meme pour tous les guerriers : il ne depend
+ni du nom, ni de la rage, ni d'aucun autre champ.
+
+```java
+public class Warrior extends Fighter {
+
+    private final int rage;
+
+    public static String makeSound() {       // le cri de l'ecole : aucun champ lu
+        return "GRROAWWW ";
+    }
+
+    @Override
+    public int feat() {                      // depend de rage : il faut un guerrier precis
+        return rage / 3;
+    }
+}
+```
+
+Les deux vivent dans la meme classe, et s'appellent de deux facons differentes :
+
+```java
+System.out.println(Warrior.makeSound());     // sur la classe : pas besoin de guerrier
+System.out.println(bjorn.feat());            // sur l'objet : c'est LA rage de Bjorn
+```
+
+On voit bien la frontiere : `makeSound()` pourrait s'ecrire avant meme qu'un seul guerrier
+n'existe, `feat()` n'a aucun sens sans savoir de quel guerrier on parle. 
+
+## 9. Renvoyer deux informations a la fois
+
+`fight1v1` doit repondre a deux questions d'un coup : **qui gagne**, et **de combien**. Or une
+methode Java ne rend qu'une seule valeur. Les deux reflexes naturels perdent chacun la moitie de
+la reponse :
+
+- renvoyer le `Fighter` : on sait qui l'emporte, l'ecart est perdu ;
+- renvoyer un `int` : on a l'ecart, on ne sait plus de qui il s'agit.
+
+D'ou `Ranking`, une petite classe dont c'est tout le role : tenir ensemble les deux valeurs qui
+n'ont de sens qu'ensemble. Elle est batie comme les combattants — champs `private final`, fixes a
+la construction, lus par des getters. Un ranking de duel n'a aucune raison de changer une fois
+etabli.
+
+Le reflexe est general et resservira souvent : des qu'une methode doit rendre plusieurs valeurs
+liees, on cree le type qui les porte, plutot que de bricoler un tableau ou de faire deux appels
+successifs en esperant qu'ils parlent bien du meme duel.

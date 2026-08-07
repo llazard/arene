@@ -10,13 +10,11 @@ public class FightManager {
         int firstPower = first.power();
         int secondPower = second.power();
 
-        if (firstPower > secondPower) {
+        if (firstPower >= secondPower) {
             return new Ranking(first, firstPower - secondPower);
         }
-        if (secondPower > firstPower) {
+        else {
             return new Ranking(second, secondPower - firstPower);
         }
-        // Egalite parfaite : par convention, on retient le premier combattant, avec 0 point.
-        return new Ranking(first, 0);
     }
 }
