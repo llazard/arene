@@ -20,4 +20,10 @@ public class Ranking {
     public int getPoints() {
         return points;
     }
+
+    public String getInformation() {
+        return "Le vainqueur est : " + fighter.getName() +
+                ", avec " + points +
+                " point! ";
+    }
 }
