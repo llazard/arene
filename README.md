@@ -1,6 +1,6 @@
 # L'Arene — correction
 
-Correction du brief *L'Arene* (formation CDA, Java + JUnit 5). Trois ecoles de combat
+Correction du brief *L'Arene*. Trois ecoles de combat
 (Guerrier, Mage, Archer) creent des combattants dont chaque statistique est choisie dans les
 bornes de son ecole, puis on les fait s'affronter.
 
@@ -159,9 +159,14 @@ invalide n'a jamais existe.
 
 C'est la question de reflexion de l'etape 1, detaillee dans `REFLEXION.md`.
 
-## 5. `power()` et le type reel de l'objet
+## 5. `power()` reste dans la classe abstraite
 
-`power()` est ecrit **une seule fois**, dans `Fighter` :
+C'est le reflexe qu'on voit le plus souvent : « `specialAbility()` et `feat()` changent d'une
+ecole a l'autre, donc `power()` change aussi, donc il faut le recopier dans `Warrior`, `Mage` et
+`Archer` ». C'est exactement l'inverse : **le fait que ces methodes changent est precisement ce
+qui permet de laisser `power()` dans la mere.**
+
+`power()` est donc ecrit **une seule fois**, dans `Fighter` :
 
 ```java
 public int power() {
@@ -171,9 +176,15 @@ public int power() {
 
 Son texte ne change jamais. Pourtant il donne 174 pour Bjorn, 173 pour Lyra et 176 pour Sylve.
 
-La raison : quand `power()` appelle `specialAbility()`, Java ne regarde pas le type ecrit dans
-le code, il regarde le **type reel de l'objet** qui a ete cree avec `new`. Si l'objet est un
-`Warrior`, c'est la version `Warrior` qui part, meme si le code qui l'appelle se trouve dans
+Ce qui varie d'une ecole a l'autre, ce n'est pas la **formule** de la puissance — « les trois
+stats de base, plus la capacite, plus la prouesse, plus le modificateur » est vrai pour tout le
+monde — ce sont seulement les **valeurs** que rendent `specialAbility()`, `feat()` et
+`modifier()`. Or ces trois methodes sont deja au bon endroit : abstraites ou redefinies dans
+chaque fille. `power()` n'a donc rien a savoir de plus, il se contente de les appeler.
+
+La mecanique : quand `power()` appelle `specialAbility()`, Java ne regarde pas le type ecrit
+dans le code, il regarde le **type reel de l'objet** qui a ete cree avec `new`. Si l'objet est
+un `Warrior`, c'est la version `Warrior` qui part, meme si le code qui l'appelle se trouve dans
 `Fighter` et ne sait absolument pas ce qu'est un `Warrior`.
 
 ```java
@@ -182,9 +193,19 @@ f.power();   // appelle Warrior.specialAbility(), Warrior.feat(), Warrior.modifi
 ```
 
 Ce choix ne se fait pas a la compilation mais **a l'execution**, en fonction de l'objet reel :
-c'est la liaison dynamique. C'est ce qui permet d'ecrire la formule de la puissance une fois
-pour toutes, et d'obtenir malgre tout un ranking different par ecole. Si demain une quatrieme
-ecole arrive, `power()` n'a pas une ligne a changer.
+c'est la liaison dynamique. C'est tout l'interet de la classe abstraite — elle ecrit la partie
+commune en s'appuyant sur des methodes qu'elle ne connait pas encore, et ce sont les filles qui
+les fourniront.
+
+Ce que montrent les tests : `constructsWithValidValues` attend `power()` = 174 dans
+`WarriorTest`, 173 dans `MageTest` et 176 dans `ArcherTest`, alors qu'il n'y a qu'une seule
+implementation de `power()` dans tout le projet. Et si demain une quatrieme ecole arrive,
+`power()` n'a pas une ligne a changer — il suffit de definir `specialAbility()` et `feat()` dans
+la nouvelle classe.
+
+Recopier `power()` dans les trois filles compilerait et donnerait les memes resultats, mais ce
+serait trois fois la meme ligne a maintenir : le jour ou la formule evolue, il faut penser aux
+trois (et a la quatrieme ecole qu'on vient d'ajouter).
 
 ## 6. `abstract` : rendre une methode obligatoire
 

@@ -18,6 +18,11 @@ class WarriorTest {
         assertEquals(22, bjorn.getStrength());
         assertEquals(10, bjorn.getSpeed());
         assertEquals(15, bjorn.getRage());
+
+        assertEquals(34, bjorn.specialAbility());
+        assertEquals(5, bjorn.feat());
+        assertEquals(3, bjorn.modifier());
+        assertEquals(174, bjorn.power());
     }
 
     @Test
@@ -74,33 +79,5 @@ class WarriorTest {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Warrior("Bjorn", 100, 22, 10, 19));
         assertTrue(error.getMessage().contains("rage"));
-    }
-
-    @Test
-    void specialAbilityIsStrengthTimesTwoMinusSpeed() {
-        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
-
-        assertEquals(34, bjorn.specialAbility());
-    }
-
-    @Test
-    void featIsRageDividedByThree() {
-        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
-
-        assertEquals(5, bjorn.feat());
-    }
-
-    @Test
-    void modifierIsRageDividedByFour() {
-        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
-
-        assertEquals(3, bjorn.modifier());
-    }
-
-    @Test
-    void powerIsTheSumOfEverything() {
-        Warrior bjorn = new Warrior("Bjorn", 100, 22, 10, 15);
-
-        assertEquals(174, bjorn.power());
     }
 }
