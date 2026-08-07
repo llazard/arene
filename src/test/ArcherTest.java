@@ -27,6 +27,12 @@ class ArcherTest {
         assertEquals(strength, sylve.getStrength());
         assertEquals(speed, sylve.getSpeed());
         assertEquals(precision, sylve.getPrecision());
+
+        // THEN ses formules donnent les valeurs du combattant de reference
+        assertEquals(32, sylve.specialAbility());
+        assertEquals(5, sylve.feat());
+        assertEquals(2, sylve.modifier());
+        assertEquals(176, sylve.power());
     }
 
     @Test
@@ -116,33 +122,5 @@ class ArcherTest {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new main.Archer("Sylve", 95, 19, 23, precision));
         assertTrue(error.getMessage().contains("precision"));
-    }
-
-    @Test
-    void specialAbilityIsSpeedPlusStrengthDividedByTwo() {
-        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
-
-        assertEquals(32, sylve.specialAbility());
-    }
-
-    @Test
-    void featIsPrecisionDividedByFive() {
-        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
-
-        assertEquals(5, sylve.feat());
-    }
-
-    @Test
-    void modifierIsTheDefaultSpeedDividedByTen() {
-        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
-
-        assertEquals(2, sylve.modifier());
-    }
-
-    @Test
-    void powerIsTheSumOfEverything() {
-        Archer sylve = new Archer("Sylve", 95, 19, 23, 25);
-
-        assertEquals(176, sylve.power());
     }
 }

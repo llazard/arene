@@ -18,6 +18,11 @@ class MageTest {
         assertEquals(16, lyra.getStrength());
         assertEquals(20, lyra.getSpeed());
         assertEquals(40, lyra.getMana());
+
+        assertEquals(40, lyra.specialAbility());
+        assertEquals(5, lyra.feat());
+        assertEquals(2, lyra.modifier());
+        assertEquals(173, lyra.power());
     }
 
     @Test
@@ -74,33 +79,5 @@ class MageTest {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
                 () -> new Mage("Lyra", 90, 16, 20, 49));
         assertTrue(error.getMessage().contains("mana"));
-    }
-
-    @Test
-    void specialAbilityIsSpeedTimesTwo() {
-        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
-
-        assertEquals(40, lyra.specialAbility());
-    }
-
-    @Test
-    void featIsManaDividedByEight() {
-        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
-
-        assertEquals(5, lyra.feat());
-    }
-
-    @Test
-    void modifierIsTheDefaultSpeedDividedByTen() {
-        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
-
-        assertEquals(2, lyra.modifier());
-    }
-
-    @Test
-    void powerIsTheSumOfEverything() {
-        Mage lyra = new Mage("Lyra", 90, 16, 20, 40);
-
-        assertEquals(173, lyra.power());
     }
 }
