@@ -16,8 +16,8 @@ public class Archer extends Fighter {
 
     private final int precision;
 
-    public Archer(String name, int hp, int strength, int speed, int precision) {
-        super(name, hp, strength, speed);
+    public Archer(String name, int hp, int strength, int speed, int precision, Element element) {
+        super(name, hp, strength, speed, element);
         validateAttribute(hp, HP_MIN, HP_MAX, "hp");
         validateAttribute(strength, STRENGTH_MIN, STRENGTH_MAX, "strength");
         validateAttribute(speed, SPEED_MIN, SPEED_MAX, "speed");
